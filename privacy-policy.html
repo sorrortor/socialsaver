@@ -17,11 +17,11 @@
 </head>
 <body>
 <h1>SocialSaver – นโยบายความเป็นส่วนตัว</h1>
-<p class="muted">มีผลตั้งแต่ 27 พฤศจิกายน 2026 · แอป: SocialSaver (Google Play, package <code>com.socialsaver.app.play</code>) · <a href="#en">English below</a></p>
+<p class="muted">มีผลตั้งแต่ 2 ธันวาคม 2026 · แอป: SocialSaver 1.6.10 (19) (Google Play, package <code>com.socialsaver.app.play</code>) · <a href="#en">English below</a></p>
 
 <h2>สรุปสั้น ๆ</h2>
 <ul>
-  <li>ข้อมูลของคุณอยู่ในเครื่องของคุณ เราไม่มีเซิร์ฟเวอร์ ไม่เก็บ ไม่ขาย และไม่แชร์ข้อมูลส่วนบุคคลของคุณ</li>
+  <li>ข้อมูลของคุณอยู่ในเครื่องของคุณ เราไม่มีเซิร์ฟเวอร์ของแอปนี้ ไม่เก็บ ไม่ขาย และไม่แชร์ข้อมูลส่วนบุคคลของคุณ</li>
   <li>ไม่มีโฆษณา ไม่มีระบบวิเคราะห์การใช้งาน (analytics) และไม่มีระบบรายงานข้อผิดพลาดที่ส่งข้อมูลออกนอกเครื่อง</li>
   <li>การชำระเงินทำผ่าน Google Play ทั้งหมด เราไม่เห็นข้อมูลบัตรหรือการชำระเงินของคุณ</li>
 </ul>
@@ -29,15 +29,16 @@
 <h2>1. ข้อมูลที่แอปใช้ และเก็บไว้ที่ใด</h2>
 <ul>
   <li><b>ลิงก์ที่คุณวางหรือแชร์เข้ามา</b> – ใช้เพื่อดาวน์โหลดสื่อที่คุณเลือกเท่านั้น แอปส่งคำขอไปยังเว็บไซต์ต้นทางของลิงก์นั้นโดยตรง (และเครือข่ายส่งเนื้อหา/CDN ของเว็บไซต์นั้น) ไม่ผ่านเซิร์ฟเวอร์ของเรา</li>
-  <li><b>ไฟล์ที่ดาวน์โหลด</b> – บันทึกลงแกลเลอรีของเครื่อง (Pictures/Movies) การขยายภาพด้วย AI ทำในเครื่องทั้งหมด</li>
+  <li><b>ไฟล์ที่ดาวน์โหลด</b> – บันทึกลงแกลเลอรีของเครื่อง (Pictures/Movies) การขยายภาพและวิดีโอด้วย AI (Real-ESRGAN บนเครื่อง, ffmpeg สำหรับวิดีโอ) ทำในเครื่องทั้งหมด ไม่ได้อัปโหลดไฟล์ไปที่เรา</li>
   <li><b>ประวัติการดาวน์โหลดและการตั้งค่า</b> – เก็บในฐานข้อมูลภายในแอปบนเครื่องของคุณ</li>
-  <li><b>การล็อกอิน (ไม่บังคับ)</b> – ถ้าคุณเลือกล็อกอินเว็บไซต์โซเชียลภายในแอป คุณพิมพ์รหัสผ่านบนหน้าเว็บของเว็บไซต์นั้นโดยตรง แอปไม่เห็นและไม่เก็บรหัสผ่าน คุกกี้การล็อกอินถูกเก็บไว้เฉพาะในเครื่อง (ที่เก็บคุกกี้ของ WebView และไฟล์ส่วนตัวของแอป) และใช้ส่งไปยังเว็บไซต์เดียวกันนั้นเท่านั้นเมื่อดาวน์โหลดโพสต์ที่ต้องล็อกอิน คุณออกจากระบบได้ทุกเมื่อใน ตั้งค่า › บัญชี</li>
-  <li><b>บันทึกการทำงาน (debug log)</b> – เก็บในเครื่องเพื่อช่วยแก้ปัญหา ไม่มีค่าคุกกี้หรือรหัสผ่าน และจะออกจากเครื่องก็ต่อเมื่อคุณกด “ส่งออก log” แล้วเลือกแชร์เองเท่านั้น</li>
+  <li><b>การล็อกอิน (ไม่บังคับ)</b> – ถ้าคุณเลือกล็อกอินเว็บไซต์โซเชียลภายในแอป คุณพิมพ์รหัสผ่านบนหน้าเว็บของเว็บไซต์นั้นโดยตรง แอปไม่มีช่องใส่รหัส ไม่อ่าน ไม่เก็บ และไม่ส่งรหัสผ่านไปที่ใด คุกกี้ session ถูกเก็บไว้เฉพาะในเครื่อง (ที่เก็บคุกกี้ของ WebView และพื้นที่ส่วนตัวของแอป) และส่งไปยังเว็บของแพลตฟอร์มนั้นเท่านั้นเมื่อดาวน์โหลดโพสต์ที่ต้องล็อกอิน ตอนดาวน์โหลดวิดีโอ แอปสร้างไฟล์คุกกี้ชั่วคราวในพื้นที่ส่วนตัวให้ตัวดาวน์โหลดที่ทำงานในเครื่อง แล้วลบทิ้งเมื่องานนั้นจบ (รวมถึงตอนเปิดแอปและตอนออกจากระบบ) คุณออกจากระบบทีละแพลตฟอร์มได้ใน ตั้งค่า › บัญชี</li>
+  <li><b>ความเสี่ยงของคุกกี้ session</b> – คุกกี้ session ไม่ใช่รหัสผ่าน แต่ผู้ที่ได้คุกกี้ไปสามารถใช้บัญชีได้เหมือนล็อกอินอยู่ ข้อในนโยบายนี้เป็นจริงสำหรับไฟล์ติดตั้งทางการเท่านั้น ไฟล์ที่ถูกแก้ไขแล้วนำไปแจกต่ออาจแอบอ่านรหัสผ่านได้ และเครื่องที่ถูกเจาะหรือมีมัลแวร์ที่เข้าถึงข้อมูลแอป อาจอ่านคุกกี้ได้ ตรวจไฟล์ได้ที่ ตั้งค่า › ตรวจสอบแอป และควรเปิดการยืนยันสองขั้นตอน (2FA) ไว้ การออกจากระบบในแอปจะลบ session บนเครื่องนี้ ถ้าต้องการตัดการล็อกอินทุกที่ ให้ล็อกเอาต์หรือเปลี่ยนรหัสผ่านในการตั้งค่าความปลอดภัยของแพลตฟอร์มนั้น</li>
+  <li><b>บันทึกการทำงาน (debug log)</b> – เก็บในเครื่องเพื่อช่วยแก้ปัญหา มีแค่ชื่อคุกกี้ ไม่มีค่าคุกกี้หรือรหัสผ่าน และจะออกจากเครื่องก็ต่อเมื่อคุณกด “ส่งออก log” แล้วเลือกแชร์เองเท่านั้น</li>
   <li><b>สถานะการสมัคร Pro และโควตารายวัน</b> – เก็บในเครื่อง และตรวจสอบกับ Google Play</li>
 </ul>
 
 <h2>2. การสมัครสมาชิก (Google Play Billing)</h2>
-<p>การสมัคร “SocialSaver Pro” ดำเนินการโดย Google Play แอปได้รับเพียงข้อมูลยืนยันการซื้อ (เช่น token การซื้อ) เพื่อเปิดใช้ฟีเจอร์ Pro และยืนยันการซื้อกับ Google Play ข้อมูลนี้ไม่ถูกส่งไปที่อื่น การชำระเงินเป็นไปตาม <a href="https://policies.google.com/privacy">นโยบายความเป็นส่วนตัวของ Google</a> ยกเลิกได้ที่ Google Play › การชำระเงินและการสมัครใช้บริการ</p>
+<p>การสมัคร “SocialSaver Pro” (รายเดือนหรือรายปี สิทธิ์เดียวกัน) ดำเนินการโดย Google Play แอปได้รับเพียงข้อมูลยืนยันการซื้อ (เช่น token การซื้อ) เพื่อเปิดใช้ฟีเจอร์ Pro และยืนยันการซื้อกับ Google Play ข้อมูลนี้ไม่ถูกส่งไปที่อื่น การชำระเงินเป็นไปตาม <a href="https://policies.google.com/privacy">นโยบายความเป็นส่วนตัวของ Google</a> ยกเลิกได้ที่ Google Play › การชำระเงินและการสมัครใช้บริการ</p>
 
 <h2>3. สิทธิ์ที่แอปขอ</h2>
 <ul>
@@ -49,27 +50,30 @@
 </ul>
 
 <h2>4. การแชร์ข้อมูล</h2>
-<p>เราไม่แชร์ ขาย หรือโอนข้อมูลส่วนบุคคลของคุณให้บุคคลที่สาม แอปติดต่อเฉพาะ (ก) เว็บไซต์ต้นทางของลิงก์ที่คุณสั่งดาวน์โหลด และ (ข) Google Play สำหรับการสมัครสมาชิก</p>
+<p>เราไม่แชร์ ขาย หรือโอนข้อมูลส่วนบุคคลของคุณให้บุคคลที่สาม แอปติดต่อเฉพาะ (ก) เว็บไซต์ต้นทางของลิงก์ที่คุณสั่งดาวน์โหลด และ (ข) Google Play สำหรับการสมัครสมาชิก รุ่นบน Google Play ไม่เรียก API ดาวน์โหลดของบุคคลที่สาม และไม่อัปเดตโค้ดดาวน์โหลดจากนอก Play</p>
 
 <h2>5. การลบข้อมูล</h2>
-<p>ลบรายการในแท็บดาวน์โหลด ออกจากระบบใน ตั้งค่า › บัญชี ล้างแคชใน ตั้งค่า › พื้นที่ หรือลบข้อมูลทั้งหมดโดยถอนการติดตั้งแอป / ล้างข้อมูลแอปในการตั้งค่าเครื่อง (ไฟล์ที่บันทึกลงแกลเลอรีแล้วจะยังอยู่จนกว่าคุณจะลบเอง) แอปไม่มีระบบบัญชีผู้ใช้ จึงไม่มีข้อมูลบัญชีบนเซิร์ฟเวอร์ให้ลบ</p>
+<p>ลบรายการในแท็บดาวน์โหลด ออกจากระบบใน ตั้งค่า › บัญชี ล้างแคชใน ตั้งค่า › พื้นที่ ล้าง log ในการตั้งค่า หรือลบข้อมูลทั้งหมดโดยถอนการติดตั้งแอป / ล้างข้อมูลแอปในการตั้งค่าเครื่อง (ไฟล์ที่บันทึกลงแกลเลอรีแล้วจะยังอยู่จนกว่าคุณจะลบเอง) แอปไม่มีระบบบัญชีผู้ใช้ของตัวเอง จึงไม่มีข้อมูลบัญชีบนเซิร์ฟเวอร์ให้ลบ</p>
 
 <h2>6. ความรับผิดชอบด้านเนื้อหา</h2>
-<p>กรุณาบันทึกเฉพาะเนื้อหาที่คุณเป็นเจ้าของหรือได้รับอนุญาต SocialSaver ไม่มีส่วนเกี่ยวข้องกับ และไม่ได้รับการรับรองจากแพลตฟอร์มโซเชียลใด ๆ</p>
+<p>กรุณาบันทึกเฉพาะเนื้อหาที่คุณเป็นเจ้าของหรือได้รับอนุญาต และเคารพข้อกำหนดของแต่ละแพลตฟอร์ม SocialSaver ไม่มีส่วนเกี่ยวข้องกับ และไม่ได้รับการรับรองจากแพลตฟอร์มโซเชียลใด ๆ แอปนี้ไม่ข้ามการล็อกอินและไม่เปิดเนื้อหาส่วนตัวของผู้อื่นให้โดยไม่ได้รับสิทธิ์</p>
 
 <h2>7. เด็ก</h2>
 <p>แอปนี้ไม่ได้ออกแบบมาสำหรับเด็กอายุต่ำกว่า 13 ปี และไม่ได้เก็บข้อมูลของเด็กโดยเจตนา</p>
 
-<h2>8. การเปลี่ยนแปลงและการติดต่อ</h2>
+<h2>8. การสื่อสารที่เข้ารหัส</h2>
+<p>คำขอของแอปใช้ HTTPS การล็อกอินจะไม่โหลดต่อถ้าใบรับรอง https ของหน้าเว็บไม่ถูกต้อง</p>
+
+<h2>9. การเปลี่ยนแปลงและการติดต่อ</h2>
 <p>หากนโยบายนี้เปลี่ยน เราจะอัปเดตหน้านี้และวันที่มีผล ติดต่อ: <a href="mailto:surat.toasaksiri@gmail.com">surat.toasaksiri@gmail.com</a></p>
 
 <section id="en">
 <h1>SocialSaver – Privacy Policy</h1>
-<p class="muted">Effective 27 November 2026 · App: SocialSaver (Google Play, package <code>com.socialsaver.app.play</code>)</p>
+<p class="muted">Effective 2 December 2026 · App: SocialSaver 1.6.10 (19) (Google Play, package <code>com.socialsaver.app.play</code>)</p>
 
 <h2>Summary</h2>
 <ul>
-  <li>Your data stays on your device. We run no servers and do not collect, sell or share your personal data.</li>
+  <li>Your data stays on your device. We run no app servers and do not collect, sell or share your personal data.</li>
   <li>No ads, no analytics, no off-device crash reporting.</li>
   <li>Payments are handled entirely by Google Play; we never see your card or payment details.</li>
 </ul>
@@ -77,15 +81,16 @@
 <h2>1. What the app uses and where it is stored</h2>
 <ul>
   <li><b>Links you paste or share</b> – used only to download the media you choose. The app contacts the link’s own website (and its content delivery network) directly, never through our servers.</li>
-  <li><b>Downloaded files</b> – saved to your device gallery (Pictures/Movies). AI upscaling runs entirely on the device.</li>
+  <li><b>Downloaded files</b> – saved to your device gallery (Pictures/Movies). AI upscaling (on-device Real-ESRGAN for images, ffmpeg for video) runs entirely on the device; files are not uploaded to us.</li>
   <li><b>Download history and settings</b> – stored in the app’s local database on your device.</li>
-  <li><b>Optional login</b> – if you choose to log in to a social website inside the app, you type your password on that website’s own page; the app never sees or stores it. Login cookies are kept only on your device (the WebView cookie store and an app-private file) and are sent only to that same website when you download a post that requires login. Log out any time in Settings › Accounts.</li>
-  <li><b>Debug log</b> – kept on the device to help troubleshoot; it contains no cookie values or passwords and only leaves the device if you tap “Export log” and share it yourself.</li>
+  <li><b>Optional login</b> – if you choose to log in to a social website inside the app, you type your password on that website’s own page. The app has no password box and does not read, store or send your password. Session cookies are kept only on your device (the WebView cookie store and app-private storage) and are sent only to that same platform when you download a post that requires login. For video downloads the app writes a temporary cookie file in private storage for the on-device downloader and deletes it when that job ends (and when the app starts or you log out). Log out per platform any time in Settings › Accounts.</li>
+  <li><b>Session-cookie risk</b> – a session cookie is not your password, but whoever has it can use the account as if logged in. The statements in this policy hold for the official install only. A modified package re-shared by someone else could capture your password, and a compromised or rooted device, or malware with access to app data, could read the cookie. You can check your install in Settings › Verify this app, and you should keep two-factor authentication (2FA) on. Logging out in the app deletes the session on this phone. To end the login everywhere, log out or change your password in the platform’s own security settings.</li>
+  <li><b>Debug log</b> – kept on the device to help troubleshoot; it contains cookie names only, never cookie values or passwords, and only leaves the device if you tap “Export log” and share it yourself.</li>
   <li><b>Pro status and daily quota</b> – stored on the device and verified with Google Play.</li>
 </ul>
 
 <h2>2. Subscriptions (Google Play Billing)</h2>
-<p>“SocialSaver Pro” is sold through Google Play. The app only receives purchase confirmation data (such as a purchase token) to unlock Pro and acknowledge the purchase with Google Play; it is not sent anywhere else. Payments are subject to <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>. Cancel any time in Google Play › Payments &amp; subscriptions.</p>
+<p>“SocialSaver Pro” (monthly or yearly; the same entitlement) is sold through Google Play. The app only receives purchase confirmation data (such as a purchase token) to unlock Pro and acknowledge the purchase with Google Play; it is not sent anywhere else. Payments are subject to <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>. Cancel any time in Google Play › Payments &amp; subscriptions.</p>
 
 <h2>3. Permissions</h2>
 <ul>
@@ -97,18 +102,21 @@
 </ul>
 
 <h2>4. Sharing</h2>
-<p>We do not share, sell or transfer your personal data to third parties. The app only talks to (a) the website of a link you asked it to download and (b) Google Play for subscriptions.</p>
+<p>We do not share, sell or transfer your personal data to third parties. The app only talks to (a) the website of a link you asked it to download and (b) Google Play for subscriptions. The Play edition does not call third-party download APIs and does not update downloader code from outside Google Play.</p>
 
 <h2>5. Deleting your data</h2>
-<p>Delete items in the Downloads tab, log out in Settings › Accounts, clear the cache in Settings › Storage, or remove everything by uninstalling the app or clearing its data in system settings (files already saved to your gallery stay until you delete them). The app has no user accounts, so there is no server-side account data to delete.</p>
+<p>Delete items in the Downloads tab, log out in Settings › Accounts, clear the cache in Settings › Storage, clear the debug log in Settings, or remove everything by uninstalling the app or clearing its data in system settings (files already saved to your gallery stay until you delete them). The app has no user accounts of its own, so there is no server-side account data to delete.</p>
 
 <h2>6. Your responsibility for content</h2>
-<p>Only save content you own or have permission to save. SocialSaver is not affiliated with or endorsed by any social platform.</p>
+<p>Only save content you own or have permission to save, and respect each platform’s terms. SocialSaver is not affiliated with or endorsed by any social platform. The app does not bypass login and does not unlock other people’s private content.</p>
 
 <h2>7. Children</h2>
 <p>The app is not directed to children under 13 and does not knowingly collect children’s data.</p>
 
-<h2>8. Changes and contact</h2>
+<h2>8. Encryption in transit</h2>
+<p>The app’s requests use HTTPS. A login page with an invalid https certificate is not loaded.</p>
+
+<h2>9. Changes and contact</h2>
 <p>If this policy changes we will update this page and its effective date. Contact: <a href="mailto:surat.toasaksiri@gmail.com">surat.toasaksiri@gmail.com</a></p>
 </section>
 </body>
